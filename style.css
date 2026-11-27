@@ -1,15 +1,17 @@
 :root {
-  --bg: #d9d9d5;
-  --ink: #161616;
-  --mute: #55554f;
-  --red: #e2432a;
+  --bg: #F9F2EA;
+  --ink: #231F1C;
+  --mute: #6B5F59;
+  --blush: #DBA6A0;
+  --accent: #A8524C;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1b1d;
-    --ink: #f0f0ec;
-    --mute: #a0a09a;
+    --bg: #1C1816;
+    --ink: #F4ECE4;
+    --mute: #B3A7A0;
+    --accent: #E3B0AA;    /* a lighter rose, so it still reads on dark */
   }
 }
 
@@ -34,6 +36,7 @@ header {
   flex-direction: column;
   overflow: hidden;
   padding: 0 clamp(1rem, 4vw, 3rem);
+               /* the fan is positioned outside the hero */
 }
 
 .block {
@@ -42,7 +45,7 @@ header {
   top: 0;
   width: clamp(70px, 11vw, 150px);
   height: 46%;
-  background: var(--red);
+  background: var(--blush);
   transform: translateX(-50%);
 }
 
@@ -119,7 +122,7 @@ transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .c-oak  { background: #F5EBDD; color: #2B1D14; }
-.c-red  { background: var(--red); color: #fff; }
+.c-red { background: var(--blush); color: #231F1C; }
 .c-line { background: var(--bg); color: var(--ink); border: 2px dashed var(--ink); }
 .c-ink  { background: var(--ink); color: var(--bg); }
 .c small { font: 600 0.68rem "Unbounded", sans-serif; }
@@ -129,7 +132,7 @@ transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   /* keep everything you have, and add: */
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow: hidden;
 }
 
@@ -137,21 +140,22 @@ transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 .c b     { font: 800 1.05rem / 1.1 "Unbounded", sans-serif; }
 
 /* Oakline card: looks like a mini version of the real site */
-.c-oak i {
+.c-oak .bar {
   display: block;
-  height: 34%;
-  margin: -0.8rem -0.8rem 0;   /* cancels the card padding so the bar touches the edges */
-  background: #2F4A3A;         /* Oakline's forest green navbar */
+  margin: -0.8rem -0.8rem 0;      /* cancels the card padding so the bar touches the edges */
+  padding: 0.9rem 0.8rem 1.2rem;
+  background: #2F4A3A;            /* Oakline's forest green */
+  color: #F5EBDD;                 /* cream */
+  font: 800 1.05rem / 1.1 "Unbounded", sans-serif;
 }
 
 .c-oak em {
-  align-self: flex-start;
-  font: 600 0.7rem "Instrument Sans", sans-serif;
+  margin-top: 0.7rem;
+  padding: 0 0.8rem;              /* lines the text up with the padding of the other cards */
+  font: 600 0.68rem "Unbounded", sans-serif;   /* same font as the "Next sample" labels */
   font-style: normal;
-  background: #B4531F;         /* Oakline's burnt orange button */
-  color: #F5EBDD;
-  padding: 0.25rem 0.7rem;
-  border-radius: 99px;
+  letter-spacing: 0.02em;
+  color: #5E6B3F;                 /* olive green */
 }
 
 .fan:hover {
