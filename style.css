@@ -6,9 +6,6 @@
   --accent: #A8524C;
 }
 
-.logo { display: block; line-height: 0; }
-.logo img { display: block; height: 44px; width: auto; }
-
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1C1816;
@@ -241,14 +238,26 @@ dd {
 }
 
 footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
   padding: 2rem clamp(1rem, 4vw, 3rem);
   font-size: 0.85rem;
   color: var(--mute);
   border-top: 2px solid var(--ink);
 }
 
+.footer-logo {
+  display: block;
+  height: 96px;
+  width: auto;
+  max-width: none;
+}
+
 @media (max-width: 720px) {
-  .cs { grid-template-columns: 1fr; }
+   .cs { grid-template-columns: 1fr; }
 }
 
   .fan .c {
