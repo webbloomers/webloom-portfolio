@@ -6,6 +6,9 @@
   --accent: #A8524C;
 }
 
+.logo { display: block; line-height: 0; }
+.logo img { display: block; height: 44px; width: auto; }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1C1816;
